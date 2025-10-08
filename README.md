@@ -1,11 +1,4 @@
-Nice 👌
-Here’s a **professional and clean `README.md`** tailored for your repo:
-`git@github.com-ebinesh25:ebinesh25/resume_ai_chatbot.git`
-I’ve included project description, setup instructions, Telegram bot config, and contribution guidelines.
 
----
-
-````markdown
 # 🤖 ResumeAI Chatbot
 
 ResumeAI Chatbot is a **Python-based AI assistant** powered by [CrewAI](https://www.crewai.com/) and [Gradio](https://www.gradio.app/).  
