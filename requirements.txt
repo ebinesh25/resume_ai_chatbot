@@ -1,0 +1,4 @@
+gradio
+crewai
+pypdf
+python-dotenv
