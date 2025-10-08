@@ -2,3 +2,4 @@ gradio
 crewai
 pypdf
 python-dotenv
+requests

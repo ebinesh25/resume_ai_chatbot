@@ -95,7 +95,7 @@ summary = ""
 with open("summary.txt", "r", encoding="utf-8") as f:
     summary = f.read()
 
-name = "Shanmuga Priya"
+name = "Ebinesh"
 
 """# **System Prompt**"""
 
@@ -120,36 +120,11 @@ career_agent = Agent(
 
 """# **Define Task**"""
 
-message = input("Enter user message : ")
-
-task = Task(
-      description=f"""
-
-      Current user message: {message}
-
-      Respond naturally as yourself, {name}.
-
-      IMPORTANT TOOL USAGE:
-        - Try to encourage users to share their email if they seem interested in connecting or hiring or to be in any kind of getting in touch
-        - If user shares their email or wants to connect → use Send Email tool with subject 'New Contact: <Name>' and message including name, email, and summary of whole conversation.
-        - If you cannot answer a question → use Send Email tool with subject 'Unanswered Question' and message including the exact user question and a short summary of whole conversation.
-        - Do not expose tool calls to the user, just answer naturally.
-      """,
-      agent=career_agent,
-      expected_output=f"A short, natural first-person reply from {name}."
-    )
-
-"""# **Setup Crew**"""
-
 crew = Crew(
         agents=[career_agent],
-        tasks=[task],
-        verbose=True
+        tasks=[],
+        verbose=True,
     )
-
-ai_response = crew.kickoff()
-print(ai_response.raw)
-
 """# **Chat Function**"""
 
 def chat(message, history):
@@ -176,14 +151,8 @@ def chat(message, history):
         expected_output=f"A short, natural first-person reply from {name}."
     )
 
-    crew = Crew(
-        agents=[career_agent],
-        tasks=[task],
-        process=Process.sequential,
-        verbose=False,
-        memory=True
-    )
-
+    crew.tasks = [task]
+    
     try:
         result = crew.kickoff()
         return getattr(result, 'raw', str(result))
@@ -192,22 +161,23 @@ def chat(message, history):
 
 """# **Gradio Chat UI**"""
 
-# 📌 Launch Gradio UI
-interface = gr.ChatInterface(
-    chat,
-    type="messages",
-    title=f"Know more about {name}",
-    description=f"Ask me about my career, experience, and background!",
-    examples=[
-        "Tell me about your experience",
-        "What are your key skills?",
-        "I'd like to discuss a potential opportunity",
-        "What projects have you worked on?"
-    ]
-)
 
 if __name__ == "__main__":
-    interface.launch()
+    # 📌 Launch Gradio UI
+    demo = gr.ChatInterface(
+        chat,
+        type="messages",
+        title=f"Know more about {name}",
+        description=f"Ask me about my career, experience, and background!",
+        examples=[
+            "Tell me about your experience",
+            "What are your key skills?",
+            "I'd like to discuss a potential opportunity",
+            "What projects have you worked on?"
+        ]
+    )
+    
+    demo.launch(server_name="0.0.0.0")
 
 """# **Deploy Chatbot**
 
