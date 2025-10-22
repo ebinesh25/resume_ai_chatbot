@@ -1,6 +1,8 @@
 
 # 🤖 ResumeAI Chatbot
 
+View Live Demo [Link](https://huggingface.co/spaces/Positron25/resumeAI_chatbot)
+
 ResumeAI Chatbot is a **Python-based AI assistant** powered by [CrewAI](https://www.crewai.com/) and [Gradio](https://www.gradio.app/).  
 It allows users to interactively ask questions about your **skills, experience, and background** by parsing your resume.  
 Additionally, it captures user emails for follow-up and sends **real-time Telegram notifications**, making professional networking seamless and automated.
